@@ -1,0 +1,1225 @@
+:root {
+  --bg: #1e1624;
+  --surface: #2d2136;
+  --surface-elevated: #382943;
+  --border: #43324f;
+  --gold: #e6c79c;
+  --rose: #d48c95;
+  --ivory: #f7f1eb;
+  --muted: #c9bcc9;
+  --shadow-soft: 0 10px 26px rgba(0, 0, 0, 0.35);
+  --shadow-deep: 0 20px 48px rgba(0, 0, 0, 0.55);
+  --font-header: "Sacramento", cursive;
+  --font-body: "Alice", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ivory);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(212, 140, 149, 0.14), transparent 45%),
+    radial-gradient(circle at top, #2c1f35 0%, var(--bg) 72%);
+  line-height: 1.65;
+  overflow-x: hidden;
+  position: relative;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Ambient starfield */
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.4;
+  animation: twinkle var(--dur, 3.5s) ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.15;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 0.85;
+    transform: scale(1.25);
+  }
+}
+
+/* Title */
+.floating-title {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 1.75rem 1rem 0.5rem;
+}
+
+.floating-title h1 {
+  font-family: var(--font-header);
+  font-size: clamp(3.2rem, 7vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--gold);
+  text-shadow: 0 2px 18px rgba(230, 199, 156, 0.18);
+}
+
+.floating-title p {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  color: var(--muted);
+}
+
+/* Keepsake desk */
+.desk {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1280px;
+  min-height: 920px;
+  margin: 0 auto 6rem;
+}
+
+.item {
+  position: absolute;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+/* Envelopes */
+.envelope {
+  width: 168px;
+  height: 112px;
+  padding: 0.75rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--gold);
+  background: linear-gradient(165deg, var(--surface-elevated), var(--surface));
+  color: var(--ivory);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+}
+
+.envelope span {
+  font-size: 0.92rem;
+  letter-spacing: 0.03em;
+}
+
+.wax-seal {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--rose);
+  color: var(--bg);
+  font-family: var(--font-header);
+  font-size: 1.65rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.e1 { top: 10%; left: 31%; transform: rotate(-5deg); }
+.e2 { top: 18%; left: 58%; transform: rotate(4deg); }
+.e3 { top: 52%; left: 28%; transform: rotate(3deg); }
+.e4 { top: 58%; left: 56%; transform: rotate(-4deg); }
+
+.envelope:hover,
+.envelope:focus-visible {
+  transform: translateY(-4px) rotate(0deg) scale(1.07);
+  border-color: var(--ivory);
+  box-shadow: 0 18px 36px rgba(230, 199, 156, 0.2);
+  z-index: 9;
+}
+
+/* Polaroids */
+.polaroid {
+  position: absolute;
+  width: 148px;
+  padding: 0.5rem 0.5rem 0.85rem;
+  border-radius: 4px;
+  background: var(--ivory);
+  color: var(--bg);
+  cursor: pointer;
+  overflow: visible;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+}
+.polaroid img {
+  display: block;
+  width: 100%;
+  height: 118px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.polaroid figcaption {
+  margin-top: 0.45rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--bg);
+}
+
+.p1 { top: 4%;  left: 6%;  transform: rotate(-8deg); }
+.p2 { top: 6%;  left: 81%; transform: rotate(7deg); }
+.p3 { top: 34%; left: 10%; transform: rotate(6deg); }
+.p4 { top: 37%; left: 44%; transform: rotate(-3deg); }
+.p5 { top: 35%; left: 79%; transform: rotate(-7deg); }
+.p6 { top: 68%; left: 7%;  transform: rotate(8deg); }
+.p7 { top: 74%; left: 43%; transform: rotate(4deg); }
+.p8 { top: 70%; left: 80%; transform: rotate(-6deg); }
+
+.polaroid:hover,
+.polaroid:focus-visible {
+  transform: translateY(-4px) rotate(0deg) scale(1.1);
+  z-index: 10;
+}
+
+/* Sound charms */
+.charm-group {
+  bottom: 9%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.sfx-charm {
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.sfx-charm:hover,
+.sfx-charm:focus-visible {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: var(--bg);
+  transform: translateY(-2px);
+}
+
+.sfx-charm:active {
+  transform: scale(0.96);
+}
+
+/* Floating vinyl player */
+.music-widget {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.5rem 1rem 0.5rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(45, 33, 54, 0.88);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-soft);
+}
+
+.vinyl-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background:
+    radial-gradient(circle, transparent 26%, rgba(230, 199, 156, 0.16) 27%, transparent 29%),
+    radial-gradient(circle, #140f18 32%, #2b2333 100%);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.vinyl-center {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--rose);
+}
+
+.vinyl-btn.playing {
+  animation: spin 4.5s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.track-label {
+  font-size: 0.86rem;
+  color: var(--ivory);
+  white-space: nowrap;
+}
+
+/* Modals */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(16, 10, 20, 0.8);
+  backdrop-filter: blur(5px);
+}
+
+.modal.open {
+  display: flex;
+  animation: modalFade 0.2s ease;
+}
+
+@keyframes modalFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 2.1rem 2rem;
+  border-radius: 16px;
+  border: 1px solid var(--gold);
+  background: var(--surface);
+  box-shadow: var(--shadow-deep);
+}
+
+.modal-card h2 {
+  font-family: var(--font-header);
+  font-size: 2.8rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--gold);
+  margin-bottom: 0.85rem;
+}
+
+.modal-card p {
+  color: var(--ivory);
+  line-height: 1.78;
+}
+
+.signature {
+  margin-top: 1.35rem;
+  text-align: right;
+  font-style: italic;
+  color: var(--rose);
+}
+
+.photo-zoom {
+  background: var(--ivory);
+  color: var(--bg);
+  text-align: center;
+  padding: 1rem 1rem 1.35rem;
+}
+
+.photo-zoom img {
+  display: block;
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+  border-radius: 6px;
+  margin-bottom: 0.8rem;
+}
+
+.photo-zoom p {
+  color: var(--bg);
+}
+
+.close-btn {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.95rem;
+  border: none;
+  background: none;
+  color: var(--gold);
+  font-size: 1.85rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.photo-zoom .close-btn {
+  color: var(--bg);
+}
+
+/* Responsive layout */
+@media (max-width: 860px) {
+.desk {
+  position: relative;
+  z-index: 2;
+  width: min(1160px, 94vw);
+  min-height: 820px;
+  margin: 0.75rem auto 6rem;
+}
+
+  .item {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    transform: none;
+  }
+
+  .envelope:hover,
+  .envelope:focus-visible,
+  .polaroid:hover,
+  .polaroid:focus-visible {
+    transform: scale(1.04);
+  }
+
+  .charm-group {
+    grid-column: 1 / -1;
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .desk {
+    grid-template-columns: 1fr;
+  }
+
+  .envelope,
+  .polaroid {
+    width: min(240px, 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star,
+  .vinyl-btn.playing {
+    animation: none;
+  }
+
+  .item,
+  .sfx-charm,
+  .modal.open {
+    transition: none;
+    animation: none;
+  }
+}
+
+#letter-body {
+  white-space: pre-wrap;
+}
+
+.floating-title h1 {
+  /* adds subtle beat-reactive glow on top of your existing shadow */
+  text-shadow: 0 2px calc(18px + var(--beat, 0) * 28px) rgba(230, 199, 156, calc(0.18 + var(--beat, 0) * 0.45));
+  transition: text-shadow 0.08s linear;
+}
+
+.vinyl-btn {
+  box-shadow: 0 0 calc(var(--beat, 0) * 24px) rgba(212, 140, 149, calc(var(--beat, 0) * 0.75));
+  transition: box-shadow 0.08s linear;
+}
+
+.stars {
+  transform: scale(calc(1 + var(--beat, 0) * 0.035));
+  transition: transform 0.08s linear;
+}
+
+/* Deeper Midnight Night Vibe (default) */
+:root {
+  --bg: #100b17;
+  --surface: #1b1324;
+  --surface-elevated: #261b33;
+  --border: #3a2a4d;
+  --gold: #e6c79c;
+  --rose: #d48c95;
+  --ivory: #f4ece4;
+  --muted: #b8aab8;
+}
+
+body {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(230, 199, 156, 0.08), transparent 48%),
+    radial-gradient(circle at 80% 18%, rgba(212, 140, 149, 0.09), transparent 40%),
+    radial-gradient(circle at top, #1d1429 0%, var(--bg) 72%);
+  transition: background 0.6s ease, color 0.4s ease;
+}
+
+/* Warm Sunlit Day Mode */
+body.day-mode {
+  --bg: #f6efe8;
+  --surface: #fffaf5;
+  --surface-elevated: #ffffff;
+  --border: #dfcec2;
+  --gold: #9a6b43;
+  --rose: #c77c85;
+  --ivory: #3a2e2e;
+  --muted: #7b665f;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 224, 178, 0.55), transparent 55%),
+    radial-gradient(circle at top, #fdf7f1 0%, var(--bg) 75%);
+}
+
+body.day-mode .stars {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.stars {
+  transition: opacity 0.6s ease;
+}
+
+body.day-mode .music-widget {
+  background: rgba(255, 250, 245, 0.9);
+}
+
+body.day-mode .modal {
+  background: rgba(58, 46, 46, 0.45);
+}
+
+/* Day / Night Switch Button */
+.theme-toggle {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 16;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(27, 19, 36, 0.85);
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-soft);
+  transition: all 0.25s ease;
+}
+
+body.day-mode .theme-toggle {
+  background: rgba(255, 250, 245, 0.9);
+}
+
+.theme-toggle:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+
+/* Day Sky Elements (hidden in Night mode) */
+.day-sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+  overflow: hidden;
+}
+
+body.day-mode .day-sky {
+  opacity: 1;
+}
+
+/* Soft slanting morning light */
+body.day-mode {
+  background:
+    linear-gradient(125deg, rgba(255, 224, 150, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 12% 14%, rgba(255, 206, 115, 0.45) 0%, transparent 38%),
+    linear-gradient(180deg, #fceee0 0%, #f6efe8 55%, #f0e4d9 100%);
+}
+
+/* Little Glowing Sun */
+.sun {
+  position: absolute;
+  top: 2.2rem;
+  left: 3.2rem;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  transform: scale(calc(1 + var(--beat, 0) * 0.08));
+  transition: transform 0.08s linear;
+}
+
+.sun-core {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff6d6 0%, #ffd27d 55%, #f4a860 100%);
+  box-shadow:
+    0 0 28px rgba(255, 200, 100, 0.75),
+    0 0 65px rgba(255, 214, 130, 0.45);
+}
+
+.sun-rays {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 204, 112, 0.38) 0deg 10deg,
+    transparent 10deg 30deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 42%, black 46%, transparent 72%);
+  mask-image: radial-gradient(circle, transparent 42%, black 46%, transparent 72%);
+  animation: sunSpin 28s linear infinite;
+}
+
+@keyframes sunSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Drifting Clouds */
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.62);
+  border-radius: 999px;
+  filter: blur(1px);
+  box-shadow: 0 6px 18px rgba(212, 165, 138, 0.14);
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.c1 {
+  top: 16%;
+  left: -140px;
+  width: 110px;
+  height: 32px;
+  animation: drift 42s linear infinite;
+}
+.c1::before { width: 46px; height: 46px; top: -22px; left: 16px; }
+.c1::after { width: 34px; height: 34px; top: -14px; left: 52px; }
+
+.c2 {
+  top: 34%;
+  left: -180px;
+  width: 140px;
+  height: 36px;
+  opacity: 0.75;
+  animation: drift 56s linear infinite 12s;
+}
+.c2::before { width: 54px; height: 54px; top: -26px; left: 22px; }
+.c2::after { width: 40px; height: 40px; top: -16px; left: 68px; }
+
+.c3 {
+  top: 68%;
+  left: -130px;
+  width: 96px;
+  height: 28px;
+  opacity: 0.55;
+  animation: drift 48s linear infinite 26s;
+}
+.c3::before { width: 38px; height: 38px; top: -18px; left: 14px; }
+.c3::after { width: 28px; height: 28px; top: -12px; left: 46px; }
+
+@keyframes drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100vw + 260px));
+  }
+}
+
+/* Keep the Polaroids and envelopes feeling crisp on the warm desk */
+body.day-mode .envelope {
+  box-shadow: 0 12px 24px rgba(138, 98, 72, 0.16);
+}
+
+body.day-mode .polaroid {
+  box-shadow: 0 12px 24px rgba(120, 86, 68, 0.2);
+}
+
+/* Adjust sun position on small screens */
+@media (max-width: 680px) {
+  .sun {
+    top: 0.9rem;
+    left: 0.9rem;
+    width: 62px;
+    height: 62px;
+  }
+  .sun-core {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Creative Keepsake Frames (Desk + Modal) */
+.polaroid {
+  position: relative;
+  overflow: visible;
+}
+
+.polaroid::before,
+.polaroid::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* p1: Dusty-rose washi tape on top corners */
+.polaroid.p1 {
+  border: 1px solid rgba(212, 140, 149, 0.55);
+}
+.polaroid.p1::before {
+  top: -8px;
+  left: 50%;
+  width: 54px;
+  height: 16px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(212, 140, 149, 0.78);
+}
+
+/* p2: Gold inner mat */
+.polaroid.p2 {
+  border: 2px solid var(--gold);
+  box-shadow: inset 0 0 0 4px var(--ivory), 0 14px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* p3: Corner tabs WITHOUT breaking the photo box */
+.polaroid.p3::before {
+  top: -4px;
+  left: -4px;
+  width: 22px;
+  height: 22px;
+  border-top: 4px solid var(--rose);
+  border-left: 4px solid var(--rose);
+}
+.polaroid.p3::after {
+  bottom: -4px;
+  right: -4px;
+  width: 22px;
+  height: 22px;
+  border-bottom: 4px solid var(--gold);
+  border-right: 4px solid var(--gold);
+}
+
+/* p4: Dark plum film frame (aligned cleanly) */
+.polaroid.p4 {
+  background: #23182d;
+  color: var(--ivory);
+  border: 1.5px solid rgba(230, 199, 156, 0.65);
+}
+.polaroid.p4 figcaption {
+  color: var(--gold);
+}
+
+/* p5: Soft rose border */
+.polaroid.p5 {
+  border: 1.5px dashed var(--rose);
+}
+
+/* p6: Angled tape strips */
+.polaroid.p6::before {
+  top: -7px;
+  left: 10px;
+  width: 40px;
+  height: 14px;
+  transform: rotate(-16deg);
+  background: rgba(230, 199, 156, 0.82);
+}
+.polaroid.p6::after {
+  bottom: -7px;
+  right: 10px;
+  width: 40px;
+  height: 14px;
+  transform: rotate(-16deg);
+  background: rgba(212, 140, 149, 0.75);
+}
+
+/* p7: Arch photo crop */
+.polaroid.p7 img {
+  border-radius: 64px 64px 4px 4px;
+  border: 1.5px solid rgba(230, 199, 156, 0.8);
+}
+
+/* p8: Rose bottom strip + heart seal */
+.polaroid.p8 {
+  border-bottom: 5px solid var(--rose);
+}
+.polaroid.p8::after {
+  content: "♡";
+  top: -10px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--rose);
+  color: var(--bg);
+  font-size: 0.85rem;
+  display: grid;
+  place-items: center;
+}
+
+/* Zoomed Modal Frame Parity */
+.photo-zoom {
+  position: relative;
+  overflow: visible;
+}
+
+.photo-zoom.p1 {
+  border: 2px solid rgba(212, 140, 149, 0.75);
+}
+.photo-zoom.p1::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 96px;
+  height: 24px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(212, 140, 149, 0.8);
+  pointer-events: none;
+}
+
+.photo-zoom.p2 {
+  outline: 3px solid var(--gold);
+  outline-offset: -10px;
+}
+
+.photo-zoom.p3 {
+  border: 3px solid var(--rose);
+  box-shadow: inset 0 0 0 8px var(--ivory), inset 0 0 0 10px var(--gold), var(--shadow-deep);
+}
+
+.photo-zoom.p4 {
+  background: #23182d;
+  color: var(--ivory);
+  border: 2px solid var(--gold);
+}
+.photo-zoom.p4 p,
+.photo-zoom.p4 .close-btn {
+  color: var(--gold);
+}
+
+.photo-zoom.p5 {
+  border: 3px dashed var(--rose);
+  box-shadow: inset 0 0 0 8px var(--ivory), var(--shadow-deep);
+}
+
+.photo-zoom.p6 {
+  border-top: 6px solid var(--gold);
+  border-bottom: 6px solid var(--rose);
+}
+
+.photo-zoom.p7 img {
+  border-radius: 140px 140px 10px 10px;
+  border: 3px solid var(--gold);
+}
+
+.photo-zoom.p8 {
+  border-bottom: 10px solid var(--rose);
+}
+.photo-zoom.p8::after {
+  content: "♡";
+  position: absolute;
+  top: -16px;
+  right: 18px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--rose);
+  color: var(--bg);
+  font-size: 1.2rem;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+/* Force photo modal & zoomed card dead-center every time */
+.modal.open {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 1.5rem !important;
+}
+
+.modal .photo-zoom,
+.modal .photo-zoom[class*="p"] {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: auto !important;
+  transform: none !important;
+  max-width: min(90vw, 540px) !important;
+  max-height: 86vh !important;
+  overflow: visible !important;
+}
+
+.modal .photo-zoom img {
+  display: block;
+  max-width: 100%;
+  max-height: 68vh;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.sky-art {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: calc(0.82 + var(--beat, 0) * 0.18);
+  transition: opacity 0.6s ease;
+}
+
+.virgo-layer,
+.cloud-z-layer {
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+  transition: opacity 0.9s ease, transform 1.2s ease;
+}
+
+/* Night mode (default): Virgo visible, cloud heart hidden */
+.virgo-layer {
+  opacity: 0.72;
+}
+.cloud-heart-layer {
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+}
+
+.virgo-lines {
+  fill: none;
+  stroke: rgba(230, 199, 156, 0.34);
+  stroke-width: 1.35;
+  stroke-dasharray: 5 6;
+  stroke-linecap: round;
+}
+
+.virgo-star {
+  fill: var(--ivory);
+  filter: drop-shadow(0 0 6px rgba(230, 199, 156, 0.65));
+}
+
+.virgo-star.spica {
+  fill: var(--gold);
+  filter: drop-shadow(0 0 14px rgba(212, 140, 149, 0.9));
+}
+
+/* Day mode: swap to subtle cloud heart */
+body.day-mode .virgo-layer {
+  opacity: 0;
+}
+
+body.day-mode .cloud-z-layer {
+  opacity: 0.92;
+  transform: translateY(0) scale(1);
+}
+
+.cloud-puff {
+  fill: rgba(255, 255, 255, 0.88);
+  filter: blur(5px) drop-shadow(0 6px 14px rgba(196, 148, 118, 0.18));
+}
+.cloud-z-stroke {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.72);
+  stroke-width: 68;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: blur(6px) drop-shadow(0 8px 18px rgba(196, 148, 118, 0.22));
+}
+
+/* Sky parallax (uses --mx / --my from script.js) */
+.sky-art {
+  transform: translate3d(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -10px), 0);
+}
+
+/* Desk widget cursor reactivity */
+.polaroid,
+.envelope,
+#play-toggle,
+#theme-toggle {
+  transform-style: preserve-3d;
+}
+
+.polaroid:hover,
+.envelope:hover,
+#play-toggle:hover,
+#theme-toggle:hover {
+  transform:
+    translate3d(var(--nudge-x, 0px), calc(var(--nudge-y, 0px) - 4px), 0)
+    perspective(700px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg));
+}
+
+/* Modal glare (kept on .letter-paper so .photo-zoom frame ornaments stay untouched) */
+.modal.open .letter-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 250, 242, calc(0.14 + var(--beat, 0) * 0.06)),
+    transparent 55%
+  );
+}
+
+/* Full-screen 35mm film grain overlay */
+.film-grain {
+  position: fixed;
+  inset: -15%;
+  width: 130%;
+  height: 130%;
+  z-index: 25; /* below .modal (30), above desk & sky-art */
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: soft-light;
+  background-repeat: repeat;
+  animation: grainShift 0.55s steps(2) infinite;
+  transition: opacity 0.5s ease;
+}
+
+body.day-mode .film-grain {
+  opacity: 0.08;
+  mix-blend-mode: multiply;
+}
+
+@keyframes grainShift {
+  0%   { transform: translate3d(0, 0, 0); }
+  25%  { transform: translate3d(-2%, 1.5%, 0); }
+  50%  { transform: translate3d(1.5%, -2%, 0); }
+  75%  { transform: translate3d(-1%, -1.5%, 0); }
+  100% { transform: translate3d(2%, 1%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-grain {
+    animation: none;
+  }
+}
+
+/* Ambient drifting bokeh (Night) / warm dust & petals (Day) */
+.ambient-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.mote {
+  position: absolute;
+  bottom: -10%;
+  left: var(--x, 50%);
+  width: var(--size, 10px);
+  height: var(--size, 10px);
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+  /* Night mode default: soft glowing bokeh drifting upward */
+  background: radial-gradient(
+    circle,
+    rgba(230, 199, 156, 0.9) 0%,
+    rgba(212, 140, 149, 0.45) 45%,
+    transparent 75%
+  );
+  filter: blur(2px);
+  animation: moteFloatUp var(--dur, 18s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes moteFloatUp {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--op, 0.32);
+  }
+  85% {
+    opacity: var(--op, 0.32);
+  }
+  100% {
+    transform: translate3d(var(--drift, 20px), -118vh, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* Day mode: warm sunlit dust motes */
+body.day-mode .mote {
+  background: radial-gradient(
+    circle,
+    rgba(255, 240, 200, 0.95) 0%,
+    rgba(244, 184, 132, 0.5) 55%,
+    transparent 80%
+  );
+  filter: blur(1px);
+  animation-name: dustDrift;
+}
+
+/* Day mode: every 3rd particle morphs into a tiny soft petal */
+body.day-mode .mote.petal {
+  top: -8%;
+  bottom: auto;
+  width: var(--size, 10px);
+  height: calc(var(--size, 10px) * 0.65);
+  border-radius: 80% 10% 80% 10%;
+  background: linear-gradient(135deg, rgba(255, 224, 214, 0.9), rgba(212, 140, 149, 0.72));
+  filter: blur(0.4px);
+  box-shadow: 0 2px 6px rgba(196, 148, 118, 0.18);
+  animation-name: petalFall;
+}
+
+@keyframes dustDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0;
+  }
+  20% {
+    opacity: calc(var(--op, 0.32) * 1.15);
+  }
+  80% {
+    opacity: calc(var(--op, 0.32) * 1.15);
+  }
+  100% {
+    transform: translate3d(var(--drift, 30px), -110vh, 0) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: calc(var(--op, 0.32) * 1.6);
+  }
+  85% {
+    opacity: calc(var(--op, 0.32) * 1.4);
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 30px) * 1.8), 116vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mote {
+    animation: none;
+    display: none;
+  }
+}
+
+/* Opening "curtain lift" entrance */
+body.intro-active .floating-title h1,
+body.intro-active .floating-title p {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: titleLift 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+body.intro-active .floating-title p {
+  animation-delay: 0.14s;
+}
+
+@keyframes titleLift {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Polaroids & envelopes settle in over their natural angles */
+body.intro-active .polaroid,
+body.intro-active .envelope {
+  opacity: 0;
+  animation: deskSettle 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--enter-delay, 0.25s);
+}
+
+@keyframes deskSettle {
+  0% {
+    opacity: 0;
+    translate: 0 26px;
+    scale: 0.94;
+  }
+  70% {
+    opacity: 1;
+    translate: 0 -3px;
+    scale: 1.015;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.intro-active .floating-title h1,
+  body.intro-active .floating-title p,
+  body.intro-active .polaroid,
+  body.intro-active .envelope {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
